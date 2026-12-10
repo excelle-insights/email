@@ -41,7 +41,9 @@ class DefaultHttpClient implements HttpClientInterface
         $multipart = $options['multipart'] ?? null;
 
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
+        if ($method !== '') {
+            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
+        }
 
         if (is_array($headers) && $headers !== []) {
             $flatHeaders = [];

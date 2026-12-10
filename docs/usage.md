@@ -43,7 +43,7 @@ $email = new EmailManager(
 $email->registerBuiltInProviders();
 ```
 
-`registerBuiltInProviders()` registers PHPMailer SMTP, Mailgun, Mandrill and the
+`registerBuiltInProviders()` registers PHPMailer SMTP, Mailgun, Mandrill, Infobip and the
 log adapter. It is required before `sendNow()`, worker dispatch and webhook
 processing. Call it once during application bootstrap. A custom adapter can be
 registered with `$email->registerProvider($provider)` instead.
@@ -83,6 +83,7 @@ Credential keys by provider:
 | `phpmailer` | `host`, `port`, `encryption`, `username`, `password` | `auth`, `debug` |
 | `mailgun` | `api_key`, `domain` | `region`, `base_url`, `tracking`, `open_tracking`, `click_tracking` |
 | `mandrill` | `api_key` | `base_url`, `native_templates`, `track_opens`, `track_clicks`, `auto_text` |
+| `infobip` | `api_key`, `base_url` | `tracking`, `open_tracking`, `click_tracking` |
 
 Provider resolution order is explicit `provider` option, tenant default, global
 default, `.env` bootstrap values, then `NoDefaultSenderException`. Use

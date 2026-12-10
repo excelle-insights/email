@@ -152,10 +152,6 @@ class MailgunProvider implements EmailProviderInterface
     private function resolveConfig(?int $tenantId): MailgunConfig
     {
         $config = ($this->configResolver)($tenantId);
-        if (! $config instanceof MailgunConfig) {
-            throw new \RuntimeException('Mailgun config resolver did not return a valid config');
-        }
-
         $config->validate();
 
         return $config;
@@ -255,7 +251,7 @@ class MailgunProvider implements EmailProviderInterface
             $body,
             $response?->statusCode,
             $response?->body,
-            $response?->headers ?? [],
+            $response === null ? [] : $response->headers,
             $durationMs,
         );
     }

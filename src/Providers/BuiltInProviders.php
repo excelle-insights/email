@@ -6,6 +6,9 @@ namespace ExcelleInsights\Email\Providers;
 
 use ExcelleInsights\Email\Contracts\EmailProviderInterface;
 use ExcelleInsights\Email\Facade\EmailManager;
+use ExcelleInsights\Email\Providers\Infobip\InfobipConfig;
+use ExcelleInsights\Email\Providers\Infobip\InfobipProvider;
+use ExcelleInsights\Email\Providers\Infobip\InfobipResponseMapper;
 use ExcelleInsights\Email\Providers\Log\LogEmailProvider;
 use ExcelleInsights\Email\Providers\Mailgun\MailgunConfig;
 use ExcelleInsights\Email\Providers\Mailgun\MailgunProvider;
@@ -33,6 +36,7 @@ final class BuiltInProviders
             self::phpmailer($manager),
             self::mailgun($manager),
             self::mandrill($manager),
+            self::infobip($manager),
         ];
     }
 
@@ -92,6 +96,24 @@ final class BuiltInProviders
             new AttachmentResolver(),
             static fn (?int $tenantId): MandrillConfig => MandrillConfig::fromArray(
                 self::senderConfig($manager, MandrillProvider::KEY, $tenantId, $bootstrap),
+            ),
+            $manager->httpRequestLogger(),
+        );
+    }
+
+    public static function infobip(EmailManager $manager): InfobipProvider
+    {
+        $bootstrap = [
+            'api_key' => $manager->getConfig()->toArray()['infobip_api_key'] ?? '',
+            'base_url' => $manager->getConfig()->toArray()['infobip_base_url'] ?? '',
+        ];
+
+        return new InfobipProvider(
+            $manager->getHttpClient(),
+            new InfobipResponseMapper(),
+            new AttachmentResolver(),
+            static fn (?int $tenantId): InfobipConfig => InfobipConfig::fromArray(
+                self::senderConfig($manager, InfobipProvider::KEY, $tenantId, $bootstrap),
             ),
             $manager->httpRequestLogger(),
         );

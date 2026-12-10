@@ -128,10 +128,6 @@ class PhpmailerProvider implements EmailProviderInterface
     private function resolveConfig(?int $tenantId): PhpmailerConfig
     {
         $config = ($this->configResolver)($tenantId);
-        if (! $config instanceof PhpmailerConfig) {
-            throw new \RuntimeException('PHPMailer config resolver did not return a valid config');
-        }
-
         $config->validate();
 
         return $config;

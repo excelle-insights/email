@@ -134,10 +134,6 @@ class MandrillProvider implements EmailProviderInterface
     private function resolveConfig(?int $tenantId): MandrillConfig
     {
         $config = ($this->configResolver)($tenantId);
-        if (! $config instanceof MandrillConfig) {
-            throw new \RuntimeException('Mandrill config resolver did not return a valid config');
-        }
-
         $config->validate();
 
         return $config;
@@ -327,7 +323,7 @@ class MandrillProvider implements EmailProviderInterface
             $body,
             $response?->statusCode,
             $response?->body,
-            $response?->headers ?? [],
+            $response === null ? [] : $response->headers,
             $durationMs,
         );
     }

@@ -1,0 +1,14 @@
+{
+  "status": 401,
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "requestError": {
+      "serviceException": {
+        "messageId": "UNAUTHORIZED",
+        "text": "Invalid login details"
+      }
+    }
+  }
+}

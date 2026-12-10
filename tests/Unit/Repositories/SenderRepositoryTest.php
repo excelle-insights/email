@@ -38,6 +38,7 @@ final class SenderRepositoryTest extends TestCase
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
+        self::assertIsArray($row);
         self::assertNotSame('secret-api-key', $row['credentials']);
         self::assertSame($credentials, $this->senders->getCredentials('mailgun', 7));
         self::assertSame('support@example.com', $row['reply_to']);

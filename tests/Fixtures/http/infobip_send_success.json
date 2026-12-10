@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "bulkId": "BULK-ID-123",
+    "messages": [
+      {
+        "to": "user@example.com",
+        "messageCount": 1,
+        "messageId": "infobip-message-id-123",
+        "status": {
+          "groupId": 1,
+          "groupName": "PENDING",
+          "id": 26,
+          "name": "PENDING_ACCEPTED",
+          "description": "Message accepted, pending for delivery."
+        }
+      }
+    ]
+  }
+}

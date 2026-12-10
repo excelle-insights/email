@@ -61,7 +61,9 @@ class SendService
             return new SendResult($existing->status, $existing->id, $existing->providerMessageId);
         }
 
-        $category = $template?->category ?? (string) ($options['category'] ?? EmailTemplate::CATEGORY_MARKETING);
+        $category = $template !== null
+            ? $template->category
+            : (string) ($options['category'] ?? EmailTemplate::CATEGORY_MARKETING);
         $this->assertNotSuppressed($recipient, $tenantId, $category, $options);
 
         $campaignId = $this->optionalInt($options['campaign_id'] ?? null);
@@ -195,7 +197,9 @@ class SendService
                 ], $tenantId);
                 $this->messageValidator->validate($rendered);
 
-                $category = $template?->category ?? (string) ($options['category'] ?? EmailTemplate::CATEGORY_MARKETING);
+                $category = $template !== null
+                    ? $template->category
+                    : (string) ($options['category'] ?? EmailTemplate::CATEGORY_MARKETING);
                 $this->assertNotSuppressed($email, $tenantId, $category, array_merge($options, $recipient));
 
                 $idempotencyKey = $this->optionalString($recipient['idempotency_key'] ?? $options['idempotency_key'] ?? null);
