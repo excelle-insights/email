@@ -21,6 +21,7 @@ Multi-provider email package for Excelle applications.
 | PHPMailer SMTP | `phpmailer` | Yes | Yes | Yes | No |
 | Mailgun | `mailgun` | Yes | Yes | Yes | Yes |
 | Mandrill (Mailchimp transactional) | `mandrill` | Yes | Yes | Yes | Yes |
+| Infobip | `infobip` | Yes | Yes | Yes | No |
 | Log | `log` | No-op | — | — | — |
 
 ## Requirements
@@ -64,7 +65,7 @@ $email->sendNow('user@example.com', 'Reset password', $html, ['template' => 'pas
 `send()` persists and queues; `sendNow()` dispatches synchronously for OTP and password-reset mail.
 Call `registerBuiltInProviders()` before `sendNow()`, starting the worker or processing webhooks, or register individual adapters with `registerProvider()`.
 
-Credentials are stored per sender provider in `email_senders`. Use `api_key`/`domain` for Mailgun, `api_key` for Mandrill, and `host`/`port`/`encryption`/`username`/`password` for PHPMailer. Legacy `.env` SMTP and Mailgun values are used only as bootstrap fallbacks.
+Credentials are stored per sender provider in `email_senders`. Use `api_key`/`domain` for Mailgun, `api_key` for Mandrill, `api_key`/`base_url` for Infobip, and `host`/`port`/`encryption`/`username`/`password` for PHPMailer. Legacy `.env` SMTP and Mailgun values are used only as bootstrap fallbacks.
 
 ## Campaigns and webhooks
 

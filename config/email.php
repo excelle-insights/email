@@ -20,6 +20,8 @@ return [
     'mailgun_api_key' => $_ENV['MAILGUN_API_KEY'] ?? '',
     'mailgun_domain' => $_ENV['MAILGUN_DOMAIN'] ?? '',
     'mandrill_api_key' => $_ENV['MANDRILL_API_KEY'] ?? '',
+    'infobip_api_key' => $_ENV['INFOBIP_API_KEY'] ?? '',
+    'infobip_base_url' => $_ENV['INFOBIP_BASE_URL'] ?? '',
     'escape_variables' => true,
     'globals' => [
         'site_title' => $_ENV['SITETITLE'] ?? 'Excelle',
