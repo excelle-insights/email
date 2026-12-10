@@ -95,7 +95,9 @@ class WorkerService
                 continue;
             }
 
-            $delayMinutes = $retryDelays[$message->attempts] ?? $retryDelays[array_key_last($retryDelays)];
+            $lastKey = array_key_last($retryDelays);
+            $fallbackDelay = $lastKey === null ? 1 : $retryDelays[$lastKey];
+            $delayMinutes = $retryDelays[$message->attempts] ?? $fallbackDelay;
             $nextRetry = DateTimeImmutable::createFromInterface($updatedAt)->modify("+{$delayMinutes} minutes");
 
             if ($nextRetry === false || $nextRetry > $now) {

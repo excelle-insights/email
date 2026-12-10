@@ -19,7 +19,7 @@ final class EmailManagerM3Test extends TestCase
 
         $manager->registerBuiltInProviders();
 
-        self::assertSame(['log', 'phpmailer', 'mailgun', 'mandrill'], $manager->listProviders());
+        self::assertSame(['log', 'phpmailer', 'mailgun', 'mandrill', 'infobip'], $manager->listProviders());
         foreach ($manager->listProviders() as $key) {
             self::assertInstanceOf(EmailProviderInterface::class, $manager->provider($key));
             self::assertSame($key, $manager->provider($key)->getKey());

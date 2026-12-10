@@ -40,11 +40,11 @@ final class EventService
 
                 $message = $this->resolveMessage($event, $provider);
                 $stored = $this->eventRepository->create(new EmailEvent(
-                    tenantId: $message?->tenantId ?? $event->tenantId,
+                    tenantId: $message !== null ? $message->tenantId : $event->tenantId,
                     provider: $provider,
-                    messageId: $event->messageId ?? $message?->providerMessageId,
-                    queueId: $message?->id ?? $event->queueId,
-                    campaignId: $message?->campaignId ?? $event->campaignId,
+                    messageId: $event->messageId ?? ($message !== null ? $message->providerMessageId : null),
+                    queueId: $event->queueId ?? ($message !== null ? $message->id : null),
+                    campaignId: $event->campaignId ?? ($message !== null ? $message->campaignId : null),
                     recipientEmail: $event->recipientEmail,
                     eventType: $eventType,
                     eventData: $event->eventData,
@@ -53,7 +53,7 @@ final class EventService
                     eventTimestamp: $event->eventTimestamp,
                     dedupeKey: $dedupeKey,
                 ));
-                $campaignId = $message?->campaignId ?? $event->campaignId;
+                $campaignId = $message !== null ? $message->campaignId : $event->campaignId;
 
                 if ($message?->id !== null) {
                     if ($event->messageId !== null && $event->messageId !== '') {
@@ -72,7 +72,7 @@ final class EventService
                 if ($event->recipientEmail !== '') {
                     $this->suppressionService->applyEvent(
                         $event->recipientEmail,
-                        $message?->tenantId ?? $event->tenantId,
+                        $message !== null ? $message->tenantId : $event->tenantId,
                         $eventType,
                         'webhook:' . $provider . ':' . $eventType,
                     );

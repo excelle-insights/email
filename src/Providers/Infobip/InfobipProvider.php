@@ -154,10 +154,6 @@ final class InfobipProvider implements EmailProviderInterface
     private function resolveConfig(?int $tenantId): InfobipConfig
     {
         $config = ($this->configResolver)($tenantId);
-        if (! $config instanceof InfobipConfig) {
-            throw new \RuntimeException('Infobip config resolver did not return a valid config');
-        }
-
         $config->validate();
 
         return $config;
@@ -223,6 +219,9 @@ final class InfobipProvider implements EmailProviderInterface
         return '"' . $name . '" <' . $email . '>';
     }
 
+    /**
+     * @param array<string, string> $headers
+     */
     private function audit(
         SendRequest $request,
         string $url,
@@ -244,7 +243,7 @@ final class InfobipProvider implements EmailProviderInterface
             $body,
             $response?->statusCode,
             $response?->body,
-            $response?->headers ?? [],
+            $response === null ? [] : $response->headers,
             $durationMs,
         );
     }
